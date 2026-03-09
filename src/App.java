@@ -21,7 +21,7 @@ void main() {
                     4.Avsluta
                 """);
         try {
-            val = Integer.parseInt(IO.readln("Välj ett Alt (1-4): "));
+            val = Integer.parseInt(IO.readln("Välj ett Alt (1-4): ").trim());
         } catch (Exception e) {
             IO.println("FEL: " + e.getMessage());
         }
@@ -29,8 +29,28 @@ void main() {
         switch (val) {
             case 1:
                 IO.println("Lägg Till");
+                String namn;
+                int år;
+                while (true) {
+                    try {
+                        namn = IO.readln("Ange Namn: ").trim();
+                        if (namn == null || namn.isBlank())
+                            throw new IllegalArgumentException("Ogiligt namn");
+                        break;
+                    } catch (Exception e) {
+                        IO.println("FEL: " + e.getMessage());
+                    }
+                }
+                while (true) {
+                    try {
+                        år = Integer.parseInt(IO.readln("Ange Födelsår: ").trim());
+                        break;
+                    } catch (Exception e) {
+                        IO.println("FEL: " + e.getMessage());
+                    }
+                }
                 
-
+                register.add(new Person(namn, år));
                 break;
 
             case 2:
@@ -47,6 +67,7 @@ void main() {
                 break;
 
             default:
+                IO.println("Ogiltigt alt");
                 break;
         }
     }
