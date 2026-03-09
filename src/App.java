@@ -1,0 +1,53 @@
+import java.util.ArrayList;
+import java.util.List;
+
+void main() {
+
+    List<Person> register = new ArrayList<>();
+
+    register.add(new Person("Anna", 1990));
+    register.add(new Person("Berit", 1955));
+    register.add(new Person("Carl", 2005));
+    register.add(new Person("David", 1982));
+
+    Boolean on = true;
+    while (on) {
+        int val = -1;
+
+        IO.println("""
+                    1.Lägg till
+                    2.Söka
+                    3.Ta bort
+                    4.Avsluta
+                """);
+        try {
+            val = Integer.parseInt(IO.readln("Välj ett Alt (1-4): "));
+        } catch (Exception e) {
+            IO.println("FEL: " + e.getMessage());
+        }
+
+        switch (val) {
+            case 1:
+                IO.println("Lägg Till");
+                
+
+                break;
+
+            case 2:
+                IO.println("söka");
+                break;
+
+            case 3:
+                IO.println("Ta bort");
+                break;
+
+            case 4:
+                IO.println("Avslutar");
+                on = false;
+                break;
+
+            default:
+                break;
+        }
+    }
+}
