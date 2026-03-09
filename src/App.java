@@ -67,6 +67,15 @@ void main() {
 
             case 3:
                 IO.println("Ta bort");
+                namn = IO.readln("Ange namnet som raderas: ");
+                for (Person p : register) {
+                    if (p.getNamn().equalsIgnoreCase(namn)) {
+                        register.remove(p);
+                        IO.println(p + " raderas");
+                        break;
+                    }
+                }
+
                 break;
 
             case 4:
