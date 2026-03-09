@@ -49,12 +49,20 @@ void main() {
                         IO.println("FEL: " + e.getMessage());
                     }
                 }
-                
+
                 register.add(new Person(namn, år));
                 break;
 
             case 2:
                 IO.println("söka");
+                namn = IO.readln("Ange sökta namnet: ");
+                for (Person p : register) {
+                    if (p.getNamn().equalsIgnoreCase(namn)) {
+                        IO.println(p);
+                        break;
+                    }
+                }
+
                 break;
 
             case 3:
